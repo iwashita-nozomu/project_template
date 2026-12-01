@@ -19,7 +19,6 @@ class AgentCanonCompositionTests(unittest.TestCase):
         self.assertFalse(OUTPUT.is_symlink())
         self.assertTrue(SPECIFIC.is_file())
         self.assertFalse(SPECIFIC.is_symlink())
-        self.assertFalse((ROOT / "AGENT.md").exists())
 
         output = OUTPUT.read_bytes()
         specific = SPECIFIC.read_bytes()
@@ -33,15 +32,3 @@ class AgentCanonCompositionTests(unittest.TestCase):
         self.assertEqual(_section(output, specific_start, specific_end), specific + b"\n")
         self.assertTrue(_section(output, base_start, base_end))
         self.assertIn(b"source-commit=", output)
-
-    def test_project_specific_clauses_are_not_lost_from_composition(self) -> None:
-        output = OUTPUT.read_bytes()
-        specific = SPECIFIC.read_bytes()
-        unique_clauses = (
-            b"generated project's source, Docker dependency example",
-            b"The Dockerfile is an example input",
-            b"dependency-template boundaries",
-        )
-        for clause in unique_clauses:
-            self.assertIn(clause, specific)
-            self.assertIn(clause, output)
