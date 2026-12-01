@@ -45,11 +45,14 @@ def executable_for_source(root: Path, source: Path) -> Path:
             raise ValueError(f"No enclosing CMakeLists.txt for {source.relative_to(root)}")
         project = project.parent
     relative_project = project.relative_to(root)
-    build = root / "workspace/run-file" / (str(relative_project) if relative_project.parts else "_root")
+    build = root / "workspace/file-build" / (str(relative_project) if relative_project.parts else "_root")
     query = build / ".cmake/api/v1/query"
     query.mkdir(parents=True, exist_ok=True)
     (query / "codemodel-v2").touch()
-    subprocess.run(["cmake", "-S", str(project), "-B", str(build), "-G", "Ninja"], check=True)
+    subprocess.run([
+        "cmake", "-S", str(project), "-B", str(build), "-G", "Ninja",
+        "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+    ], check=True)
     reply = build / ".cmake/api/v1/reply"
     index_path = max(reply.glob("index-*.json"), key=lambda path: path.stat().st_mtime_ns)
     index = json.loads(index_path.read_text())

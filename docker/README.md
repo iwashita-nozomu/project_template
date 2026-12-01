@@ -31,8 +31,9 @@ The host needs GNU Make, Docker with a working local daemon, and standard Unix
 shell utilities. The compiler, CMake, Ninja, and Python run inside Docker.
 
 The runner uses the local image from `make build` and starts a temporary
-container. It mounts the current repository so edits and ignored source files
-are available. Use the same `RUN_IMAGE=<tag>` for both commands when overriding
+container. It mounts the current repository at its host path so edits, ignored
+source files, and CMake compilation paths are available in both environments.
+Use the same `RUN_IMAGE=<tag>` for both commands when overriding
 the default `project-template:dependencies`.
 The process runs with the repository root as its working directory; relative
 output paths persist in the host checkout. Place generated output in `workspace/`
@@ -55,9 +56,19 @@ Pass arguments with `ARGS='"two words" --flag'`. The runner splits this text int
 arguments without evaluating it as a shell command. Quote a `FILE` path that
 contains spaces. Program failures fail the Docker command and Make recipe.
 
-C++ build directories live under `workspace/run-file/<project-path>/` (the root
+C++ build directories live under `workspace/file-build/<project-path>/` (the root
 project uses `_root`). Rootless Docker runs with container UID 0, which maps to
 the invoking host user; rootful Docker uses the host UID/GID. No privileged mode
 is used. This keeps bind-mounted build and result files owned by the host user.
 Experiment-specific source remains on its experiment branch; the runner does not
 promote or merge it into `main`.
+
+## C++ editor support
+
+CMake writes `compile_commands.json` in each file-runner build directory.
+`make run FILE=test/cpp/version/version_test.cpp` generates the database for
+the sample and its library. The repository's [.clangd](../.clangd) selects that
+database for the corresponding source and headers. Editors that need headers
+installed in the image can launch the image's `clangd` with the same checkout
+mount. Other CMake projects can select their own database using
+[clangd's project configuration](https://clangd.llvm.org/config#compilationdatabase).
