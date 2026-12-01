@@ -29,8 +29,7 @@ and the standalone [version validation commands](test/cpp/README.md).
 ## 3. Optionally use the Docker dependency example
 
 ```bash
-docker build -f docker/Dockerfile -t project-template:dependencies .
-docker run --rm project-template:dependencies python --version
+make build
 ```
 
 The image is a dependency and runtime example. A derived project may replace
@@ -40,14 +39,13 @@ Container execution and host mount policy belong to the derived project.
 ## 4. Optionally run a file with Make and Docker
 
 ```bash
-make test/cpp/version/version_test.cpp
+make run FILE=test/cpp/version/version_test.cpp
 # The basename also works when unique:
-make version_test.cpp
+make run FILE=version_test.cpp
 ```
 
-For Python, use `make path/to/script.py`; pass program arguments with
+For Python, use `make run FILE=path/to/script.py`; pass program arguments with
 `ARGS='"two words" --option'`. The file must exist in your working tree.
-The [file runner](docker/README.md#run-a-source-file) uses the example image
-and requires a working Docker daemon. It builds the image using its cache and
-runs the current source, with C++ build outputs under `workspace/`. Derived
-projects choose their own normal execution rules.
+The [file runner](docker/README.md#run-a-source-file) uses the image from
+`make build` and runs the current source, with C++ build outputs under
+`workspace/`. Derived projects choose their own normal execution rules.

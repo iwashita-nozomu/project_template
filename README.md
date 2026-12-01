@@ -26,8 +26,7 @@ with their own CI.
 ## Docker dependency example
 
 ```bash
-docker build -f docker/Dockerfile -t project-template:dependencies .
-docker run --rm project-template:dependencies python --version
+make build
 ```
 
 The Dockerfile demonstrates OS packages, the virtual environment, and the
@@ -41,12 +40,12 @@ For a single source file, the optional [Make and Docker runner](docker/README.md
 can run Python or build and run a C++ executable:
 
 ```bash
-make test/cpp/version/version_test.cpp
-make path/to/script.py ARGS='"two words" --verbose'
+make run FILE=test/cpp/version/version_test.cpp
+make run FILE=path/to/script.py ARGS='"two words" --verbose'
 ```
 
-The runner uses the example image and requires a working Docker daemon. Direct
-Python and CMake commands remain available without this helper.
+The runner starts a temporary container from the image prepared by `make build`.
+Direct Python and CMake commands remain available.
 
 The image is a bounded Ubuntu 24.04 dependency example. It intentionally omits
 scientific Python, notebook, CUDA, GPU, and general developer-tool profiles;
