@@ -43,8 +43,5 @@ reader-facing reports belong in `experiments/report/<run-name>.md`. See
 External analysis tools are not experiment-runner dependencies. Project
 execution and results remain parent-owned.
 
-A C++ experiment consumes `project::core` through `FetchContent` or
-`add_subdirectory()`. Library dependencies are declared by the root library;
-the experiment declares only experiment-specific dependencies in its own
-`CMakeLists.txt`. Pin Git dependencies to full commit SHAs. Do not `include()`
-the root library's `CMakeLists.txt`.
+See the [C++ build layout](cpp-build-layout.md) for how experiments consume the
+library and declare additional dependencies.

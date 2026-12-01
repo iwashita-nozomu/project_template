@@ -17,17 +17,6 @@ if(PROJECT_IS_TOP_LEVEL)
   set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
 endif()
 
-# Declare library dependencies here so every consumer gets the same build graph.
-# Replace the placeholders and uncomment only when a dependency is needed:
-# include(FetchContent)
-# FetchContent_Declare(
-#   example_dependency
-#   GIT_REPOSITORY https://example.com/owner/dependency.git
-#   GIT_TAG <full-commit-sha>
-# )
-# FetchContent_MakeAvailable(example_dependency)
-# Link its target to project-core below with the appropriate PUBLIC/PRIVATE scope.
-
 add_library(project-core STATIC src/version.cpp)
 add_library(project::core ALIAS project-core)
 set_target_properties(project-core PROPERTIES EXPORT_NAME core CXX_EXTENSIONS OFF)
