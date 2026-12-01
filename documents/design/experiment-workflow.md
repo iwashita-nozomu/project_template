@@ -2,13 +2,25 @@
 <!--
 @dependency-start
 contract design
-responsibility Defines one parent-owned experiment source, result, and report boundary.
+responsibility Defines experiment branch ownership, placement, and report boundaries.
 downstream design ../../experiments/README.md experiment placement guide
 @dependency-end
 -->
 
 The parent repository owns topic source, run configuration, result artifacts,
 and reports below one root `experiments/` tree.
+
+## Branch ownership
+
+The experiment branch holds its topic's source, configuration, and README.
+`main` carries shared experiment infrastructure and published summaries and
+reports. Promote reusable product changes and their relevant tests through a
+separate change based on `main`. Keep the experiment history available while
+those changes are integrated. Before retiring an experiment branch, preserve
+its manuscript and the references needed to find the source revision and
+results.
+
+## Topic layout and execution
 
 ```text
 experiments/<topic>/
