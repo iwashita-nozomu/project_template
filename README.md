@@ -4,10 +4,6 @@ A starting point for Python, C++, documents, experiments, and containerized
 project development. It owns product code, a Docker dependency example,
 documents, and local project policy.
 
-A normal clone contains the project source layout and dependency-template
-documents. It does not require a bootstrap script, validation runner, CI setup,
-or external tool checkout.
-
 ## Start a project
 
 ```bash
@@ -16,25 +12,18 @@ cd my-project
 git status --short
 ```
 
-The template has no required project bootstrap or validation command. Derived
-projects choose their own identity, build, execution, and validation workflow.
+The clone is ready to edit. Derived projects choose their own identity, build,
+execution, and validation workflow.
 The checked-in [GitHub CI example](.github/workflows/ci.yml) builds the library,
-runs the standalone C++ validation case, and checks the optional source runner.
-It requires no Docker or external tool checkout; descendants may replace it
-with their own CI.
+runs the standalone C++ validation case, and tests the source runner and the
+composed project instructions.
+It uses CMake, CTest, and the Python standard library.
 
 ## Docker dependency example
 
 ```bash
 make build
 ```
-
-The Dockerfile demonstrates OS packages, the virtual environment, and the
-non-root runtime user. The image installs the Python lock from
-[dependencies/](dependencies/README.md); C++ library dependencies are declared
-in the root CMake project.
-The Dockerfile is an example input, not a required host environment. A derived
-project owns its container execution and host mount policy.
 
 For a single source file, the optional [Make and Docker runner](docker/README.md#run-a-source-file)
 can run Python or build and run a C++ executable:
@@ -46,10 +35,6 @@ make run FILE=path/to/script.py ARGS='"two words" --verbose'
 
 The runner starts a temporary container from the image prepared by `make build`.
 Direct Python and CMake commands remain available.
-
-The image is a bounded Ubuntu 24.04 dependency example. It intentionally omits
-scientific Python, notebook, CUDA, GPU, and general developer-tool profiles;
-descendant repositories add only the product dependencies they actually need.
 
 ## Repository layout
 
@@ -78,5 +63,5 @@ dependencies, consuming the library through `FetchContent` or `add_subdirectory(
 See the [C++ build layout](documents/design/cpp-build-layout.md) and the runnable
 [version validation case](test/cpp/README.md).
 
-See [QUICK_START.md](QUICK_START.md), [dependencies/README.md](dependencies/README.md),
-and [docker/README.md](docker/README.md) for setup and dependency examples.
+See [dependencies/README.md](dependencies/README.md) and
+[docker/README.md](docker/README.md) for setup and dependency examples.

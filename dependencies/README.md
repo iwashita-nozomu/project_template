@@ -1,9 +1,9 @@
 # Project dependencies
 
-[python/requirements.txt](python/requirements.txt) holds the hash-pinned Python
-dependency example consumed by the [Dockerfile](../docker/Dockerfile). Replace
-its packages with the derived project's dependencies, retaining exact versions
-and distribution hashes. From a project virtual environment:
+[python/requirements.txt](python/requirements.txt) is the Python dependency
+lock consumed by the [Dockerfile](../docker/Dockerfile). The template uses the
+standard library. Derived projects declare their dependencies with exact
+versions and distribution hashes. From a project virtual environment:
 
 ```bash
 python -m pip install --require-hashes -r dependencies/python/requirements.txt

@@ -5,6 +5,7 @@
 ## Operational contracts
 
 - [Licensing policy](contracts/licensing-policy.md)
+- [Git remote ownership](contracts/template-github-remote.md)
 
 ## Agent instructions
 
@@ -24,7 +25,7 @@ agent-canon compose-consumer-entrypoint \
 
 ## Design documents
 
-- [Docker dependency example](design/docker-zero-build-environment.md)
+- [Docker environment](../docker/README.md)
 - [C++ build layout](design/cpp-build-layout.md)
 - [Experiment workflow](design/experiment-workflow.md)
 

@@ -1,8 +1,8 @@
 # Docker environment
 
-`docker/Dockerfile` is a single Ubuntu 24.04 dependency-installation example.
+[Dockerfile](Dockerfile) provides an Ubuntu 24.04 dependency environment.
 It demonstrates OS packages, an image-local Python virtual environment, a
-hash-pinned [Python dependency lock](../dependencies/python/requirements.txt),
+[Python dependency lock](../dependencies/python/requirements.txt),
 and a non-root runtime user.
 
 ```bash

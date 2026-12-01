@@ -1,6 +1,7 @@
 # Template GitHub remote contract
 
-`iwashita-nozomu/project_template` on branch `main` is the canonical template source. A derived repository owns its own `origin`; bootstrap does not preserve the template remote as a runtime dependency and does not configure any secondary source checkout.
+`iwashita-nozomu/project_template` on branch `main` is the canonical template
+source. A derived repository's `origin` identifies its publication destination.
 
 ## Publish a derived repository
 
@@ -11,10 +12,7 @@ git remote set-url origin <destination-url>
 git push -u origin main
 ```
 
-Creating the destination repository and authenticating that push are caller
-responsibilities. They are the only network-dependent publication steps for a
-parent project. No recursive clone, submodule credential, or source/runtime seed
-refresh is part of publication.
+The caller creates the destination repository and authenticates the push.
 
 ## Branch protection baseline
 

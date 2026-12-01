@@ -8,17 +8,25 @@ downstream design ../../experiments/README.md experiment placement guide
 -->
 
 The parent repository owns topic source, run configuration, result artifacts,
-and reports below one root `experiments/` tree. The template defines placement,
-not a generic runner or registry.
+and reports below one root `experiments/` tree.
+
+```text
+experiments/<topic>/
+├── README.md
+├── CMakeLists.txt  # for a C++ experiment
+├── <entrypoint and configuration owned by the topic>
+└── result/<run-name>/
+```
 
 Each concrete topic documents its exact command, source revision,
 configuration, relevant environment identity, output paths, and cleanup. A
 C++ topic owns its source and `experiments/<topic>/CMakeLists.txt`. That build
 configuration may define an independent CMake project or be included through
 `add_subdirectory()`; it can also consume product libraries or executables.
-Independent projects document their own configure entrypoint and build directory.
-This does not create a second experiment lifecycle beneath `src/`, `test/`, or
-another language directory.
+Independent projects document their own configure entrypoint and ignored build
+directory. Generated run output belongs under `result/<run-name>/`. Durable
+reader-facing reports belong in `experiments/report/<run-name>.md`. See
+[experiment reports](../../experiments/report/README.md).
 
 External analysis tools are not experiment-runner dependencies. Project
 execution and results remain parent-owned.
