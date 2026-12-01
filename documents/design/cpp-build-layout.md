@@ -20,7 +20,7 @@ including when configured as the top-level project.
 | Location | Responsibility |
 | --- | --- |
 | `CMakeLists.txt` | Library targets, their dependencies, and install rules |
-| `experiments/<topic>/CMakeLists.txt` | Experiment executable and dependencies, retained on its experiment branch |
+| `experiments/<topic>/CMakeLists.txt` | Experiment executable and experiment-only dependencies |
 | `test/cpp/<case>/CMakeLists.txt` | Standalone validation executable and case-only dependencies |
 
 ## Dependency and consumer policy
@@ -54,23 +54,10 @@ cmake --build workspace/build/project --parallel
 cmake --install workspace/build/project --prefix "$PWD/workspace/install"
 ```
 
-Build the concrete version validation project independently:
-
-```bash
-cmake -S test/cpp/version -B workspace/build/version
-cmake --build workspace/build/version --parallel
-ctest --test-dir workspace/build/version --output-on-failure
-```
-
-The version case adds the root library only when `project::core` is absent;
-it can also reuse a target supplied by a consuming project. Dependency flow is
-one way: validation and experiment projects consume the library, and the
-library does not discover or include those projects.
+Build the version validation project using the commands in the
+[C++ validation guide](../../test/cpp/README.md).
 
 Public headers remain in `include/`, library sources in `src/`, concrete
-experiment-specific code in `experiments/` on experiment branches, and validation
-cases in `test/cpp/`. Experiment code is not merged to `main`. Generated
+experiments in `experiments/`, and validation cases in `test/cpp/`. Generated
 build and install output belongs in ignored paths such as `workspace/`.
-Docker is an optional dependency example. See the
-[experiment workflow](experiment-workflow.md) and
-[C++ validation guide](../../test/cpp/README.md).
+See the [experiment workflow](experiment-workflow.md) for topic ownership.

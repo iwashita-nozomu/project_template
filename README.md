@@ -4,10 +4,6 @@ A starting point for Python, C++, documents, experiments, and containerized
 project development. It owns product code, a Docker dependency example,
 documents, and local project policy.
 
-A normal clone contains the project source layout and dependency-template
-documents. It does not require a bootstrap script, validation runner, CI setup,
-or external tool checkout.
-
 ## Start a project
 
 ```bash
@@ -16,28 +12,29 @@ cd my-project
 git status --short
 ```
 
-The template has no project bootstrap or validation command. Derived projects
-choose their own identity, build, and validation workflow. The checked-in
-[GitHub CI example](.github/workflows/ci.yml) validates the library, standalone
-validation project, and a normal fresh clone. It requires no Docker or external
-tool checkout; descendants may replace it with their own CI.
+The clone is ready to edit. Derived projects choose their own identity, build,
+execution, and validation workflow.
+The checked-in [GitHub CI example](.github/workflows/ci.yml) builds the library,
+runs the standalone C++ validation case, and tests the source runner and the
+composed project instructions.
+It uses CMake, CTest, and the Python standard library.
 
 ## Docker dependency example
 
 ```bash
-docker build -f docker/Dockerfile -t project-template:dependencies .
-docker run --rm project-template:dependencies python --version
+make build
 ```
 
-The Dockerfile demonstrates OS packages, the virtual environment, and the
-non-root runtime user. The image installs the Python lock from
-[dependencies/](dependencies/README.md); C++ library dependencies are declared
-in the root CMake project.
-The Dockerfile is an example input, not a required host environment.
+For a single source file, the optional [Make and Docker runner](docker/README.md#run-a-source-file)
+can run Python or build and run a C++ executable:
 
-The image is a bounded Ubuntu 24.04 dependency example. It intentionally omits
-scientific Python, notebook, CUDA, GPU, and general developer-tool profiles;
-descendant repositories add only the product dependencies they actually need.
+```bash
+make run FILE=test/cpp/version/version_test.cpp
+make run FILE=path/to/script.py ARGS='"two words" --verbose'
+```
+
+The runner starts a temporary container from the image prepared by `make build`.
+Direct Python and CMake commands remain available.
 
 ## Repository layout
 
@@ -48,7 +45,7 @@ descendant repositories add only the product dependencies they actually need.
 ├── include/                      # public C++ headers
 ├── src/                          # production C++ sources
 ├── python/                       # Python package source
-├── experiments/                  # shared guidance; topic code stays on experiment branches
+├── experiments/                  # project experiments
 ├── documents/                    # project contracts, design, notes, and sources
 ├── dependencies/                 # Python dependency installation definitions
 │   ├── README.md                 # dependency addition and usage guide
@@ -63,10 +60,8 @@ The root CMake project builds only the library and its C++ dependencies; it
 never reads test or experiment projects. Individual
 C++ experiments and validation cases own their executables and additional
 dependencies, consuming the library through `FetchContent` or `add_subdirectory()`.
-Experiment-specific code stays on its experiment branch and is not merged to
-`main`; see the [experiment policy](documents/design/experiment-workflow.md).
 See the [C++ build layout](documents/design/cpp-build-layout.md) and the runnable
 [version validation case](test/cpp/README.md).
 
-See [QUICK_START.md](QUICK_START.md), [dependencies/README.md](dependencies/README.md),
-and [docker/README.md](docker/README.md) for setup and dependency examples.
+See [dependencies/README.md](dependencies/README.md) and
+[docker/README.md](docker/README.md) for setup and dependency examples.
