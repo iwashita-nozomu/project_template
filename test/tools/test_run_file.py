@@ -45,8 +45,7 @@ set_target_properties(different_target PROPERTIES OUTPUT_NAME actual_binary)
         artifact = runner.executable_for_source(self.root, source)
         self.assertEqual(artifact.name, "actual_binary")
         self.assertTrue(artifact.is_file())
-        # Standalone consumers must export real commands, not editor-only flags.
-        database = self.root / "workspace/run-file/_root/compile_commands.json"
+        database = artifact.parent / "compile_commands.json"
         commands = json.loads(database.read_text())
         self.assertEqual(Path(commands[0]["file"]), source)
         self.assertEqual(Path(commands[0]["directory"]), database.parent)
