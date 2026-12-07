@@ -3,7 +3,6 @@ set -eu
 
 repo_root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 cd "$repo_root"
-image=${RUN_IMAGE:-project-template:dependencies}
 
 security_options=$(docker info --format '{{json .SecurityOptions}}')
 case "$security_options" in
@@ -17,4 +16,4 @@ exec docker run --rm --pull=never -i --user "$run_user" \
   --env HOME=/tmp --env RUN_ARGS \
   --mount "type=bind,src=$repo_root,dst=$repo_root" \
   --workdir "$repo_root" \
-  "$image" python tools/run_file.py "$RUN_FILE"
+  "$RUN_IMAGE" python tools/run_file.py "$RUN_FILE"

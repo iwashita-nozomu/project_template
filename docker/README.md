@@ -2,7 +2,7 @@
 
 [Dockerfile](Dockerfile) provides an Ubuntu 24.04 dependency environment.
 It demonstrates OS packages, an image-local Python virtual environment, a
-[Python dependency lock](../dependencies/python/requirements.txt),
+[Python dependency lock](../requirements.txt),
 and a non-root runtime user.
 
 ```bash
@@ -13,15 +13,10 @@ The image contains the reviewed project source and runs as the non-root
 `project` user. Derived projects may replace the dependency lock, add build
 tools, and choose their own entrypoint and validation commands.
 
-Keep Python dependency definitions under [dependencies/](../dependencies/README.md)
-and OS packages in the Dockerfile. The Python lock is copied before the source
-snapshot to preserve dependency layer caching. C++ library dependencies belong
-in the root CMake project and are resolved when that project is configured;
-experiments and validation cases consume its targets. See the
-[C++ build layout](../documents/design/cpp-build-layout.md).
-
-This template does not preinstall scientific Python, notebook, CUDA, GPU, or
-general developer-tool profiles.
+The template uses the Python standard library. Add a derived project's Python
+packages and distribution hashes to [requirements.txt](../requirements.txt);
+`make build` installs that lock. The [C++ build layout](../documents/design/cpp-build-layout.md)
+describes dependencies declared in CMake.
 
 ## Run a source file
 
@@ -60,8 +55,6 @@ C++ build directories live under `workspace/file-build/<project-path>/` (the roo
 project uses `_root`). Rootless Docker runs with container UID 0, which maps to
 the invoking host user; rootful Docker uses the host UID/GID. No privileged mode
 is used. This keeps bind-mounted build and result files owned by the host user.
-Experiment-specific source remains on its experiment branch; the runner does not
-promote or merge it into `main`.
 
 ## C++ editor support
 

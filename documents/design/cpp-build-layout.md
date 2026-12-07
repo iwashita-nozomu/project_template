@@ -28,8 +28,7 @@ including when configured as the top-level project.
 Declare library dependencies in the root CMake project with
 `FetchContent_Declare()` and `FetchContent_MakeAvailable()`. Pin Git sources to
 full commit SHAs and link dependency targets to `project-core` with the
-appropriate `PUBLIC` or `PRIVATE` scope. The root contains a commented
-placeholder example; no external library is fetched by the template.
+appropriate `PUBLIC` or `PRIVATE` scope.
 
 Consumers add the library with `FetchContent_MakeAvailable()` or
 `add_subdirectory()` and link `project::core`. Use a separate binary directory
