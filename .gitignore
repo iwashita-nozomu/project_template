@@ -16,7 +16,6 @@ __pycache__/
 /.state/
 /logs/
 /reports/
-/test/logs/
 /experiments/**/result/
 
 # OS・エディターの設定情報
