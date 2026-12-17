@@ -9,10 +9,13 @@ adds the root library with `add_subdirectory()` only if `project::core` is not
 already available, then links that target. From the repository root:
 
 ```bash
-cmake -S test/cpp/version -B workspace/build/version
+cmake -S test/cpp/version -B workspace/build/version -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
 cmake --build workspace/build/version --parallel
 ctest --test-dir workspace/build/version --output-on-failure
 ```
+
+The repository's [clangd configuration](../../.clangd) reads the compilation
+database generated in `workspace/build/version`.
 
 See the [C++ build layout](../../documents/design/cpp-build-layout.md) for
 dependency and consumer configuration.

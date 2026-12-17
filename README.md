@@ -24,8 +24,8 @@ git push -u origin main
 ```
 
 The checked-in [GitHub CI example](.github/workflows/ci.yml) builds the library,
-runs the standalone C++ validation case, and tests the source runner and the
-composed project instructions.
+runs the standalone C++ validation case, and checks the composed project
+instructions.
 It uses CMake, CTest, and the Python standard library.
 
 ## Docker dependency example
@@ -34,16 +34,8 @@ It uses CMake, CTest, and the Python standard library.
 make build
 ```
 
-For a single source file, the optional [Make and Docker runner](docker/README.md#run-a-source-file)
-can run Python or build and run a C++ executable:
-
-```bash
-make run FILE=test/cpp/version/version_test.cpp
-make run FILE=path/to/script.py ARGS='"two words" --verbose'
-```
-
-The runner starts a temporary container from the image prepared by `make build`.
-Direct Python and CMake commands remain available.
+Use the project's normal CMake/CTest or Python commands directly on the host
+or in the [optional Docker shell](docker/README.md).
 
 ## Repository layout
 
@@ -57,8 +49,7 @@ Direct Python and CMake commands remain available.
 ├── documents/                    # design and maintainer documentation
 ├── requirements.txt              # Python dependencies for the image
 ├── docker/                       # container definition and usage example
-├── test/                         # C++ validation and runner tests
-├── tools/                        # Make file runner implementation
+├── test/                         # C++ validation and template checks
 └── workspace/                    # ignored project scratch space
 ```
 
