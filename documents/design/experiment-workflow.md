@@ -22,6 +22,6 @@ experiments/<topic>/
 └── result/<run-name>/
 ```
 
-各実験の README には、実行コマンド、ソースの版、設定、実行環境、出力先と後片づけの手順を書きます。C++ の実験は独自の `CMakeLists.txt` を持ち、独立したプロジェクトとしても `add_subdirectory()` から取り込む形でも構成できます。独立した場合は構成コマンドと Git 管理外のビルド先を明記します。ライブラリの利用と依存の宣言は [C++ のビルド構成](cpp-build-layout.md) を参照してください。
+各実験の README には、実行コマンド、ソースの版、設定、実行環境、出力先と後片づけの手順を書きます。C++ の実験は実験ディレクトリ自身の `CMakeLists.txt` で構成します。共通ライブラリの利用と依存の宣言は [C++ のビルド構成](cpp-build-layout.md) を参照してください。
 
 実行時の出力は `result/<run-name>/` に置き、読者向けの報告は [報告書の書き方](../../experiments/report/README.md) に沿って `experiments/report/<run-name>.md` にまとめます。

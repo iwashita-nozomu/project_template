@@ -7,7 +7,7 @@ make build
 docker run --rm -it project-template:dependencies
 ```
 
-コンテナ内でも [C++ の検証手順](../test/cpp/README.md) や `python3 path/to/script.py` など、通常のコマンドを使います。Python は標準ライブラリを含みます。派生リポジトリでは必要な依存とマウントだけを自身の環境設定に追加し、C++ の依存は [担当する CMake プロジェクト](../documents/design/cpp-build-layout.md) に宣言します。
+コンテナ内でも対象プロジェクトが指定するコマンドを使います。Python は標準ライブラリを含みます。派生リポジトリでは必要な依存とマウントだけを自身の環境設定に追加し、C++ の依存は [担当する CMake プロジェクト](../documents/design/cpp-build-layout.md) に宣言します。
 
 <a id="git-over-ssh-in-a-container"></a>
 <a id="ssh"></a>
