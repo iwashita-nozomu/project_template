@@ -1,6 +1,6 @@
 # Docker 環境
 
-リポジトリ直下で実行します。ビルドと実行の設定は [compose.yaml](../compose.yaml) が持ち、`make` は Compose を呼ぶだけです。
+ビルドと実行はリポジトリ直下から `make build` / `make run` で行います。設定は [compose.yaml](../compose.yaml) に置き、CMake と Python はコンテナ内で実行します。`make run` は実行対象によらず、セットアップ済みの [SSH エージェントと known_hosts](#ssh) を使います。
 
 ```bash
 make build
