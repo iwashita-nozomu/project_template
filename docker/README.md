@@ -1,6 +1,8 @@
 # Docker 環境
 
-ビルドと実行はリポジトリ直下から `make build` / `make run` で行います。設定は [compose.yaml](../compose.yaml) に置き、CMake と Python はコンテナ内で実行します。`make run` は実行対象によらず、セットアップ済みの [SSH エージェントと known_hosts](#ssh) を使います。
+ビルドと実行はリポジトリ直下から `make build` / `make run` で行います。設定は [compose.yaml](../compose.yaml) に置き、CMake と Python はコンテナ内で実行します。`make run` は GPU と、セットアップ済みの [SSH エージェントと known_hosts](#ssh) を使います。
+
+イメージは Ubuntu 24.04 ベースの NVIDIA CUDA 12.5 開発用イメージです。`make build` に GPU は不要です。`make run` は Compose 2.30 以上で、Docker から NVIDIA GPU を利用できる環境（Linux または WSL2）を前提とします。
 
 ```bash
 make build

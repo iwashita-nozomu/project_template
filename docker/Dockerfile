@@ -1,4 +1,4 @@
-FROM ubuntu:24.04@sha256:33ceb71981b602c1a7443a53469e4dba065f7503eab3078a2d7a57a2ab987517 AS project-dependencies
+FROM nvidia/cuda:12.5.1-devel-ubuntu24.04@sha256:61d0409385f7852d741acf9f5b9c51628987417bcda5759db83aff85afe7f739
 
 ENV DEBIAN_FRONTEND=noninteractive \
     PYTHONUNBUFFERED=1 \
