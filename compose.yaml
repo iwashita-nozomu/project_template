@@ -1,0 +1,9 @@
+services:
+  project:
+    image: "${RUN_IMAGE:-project-template:dependencies}"
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    user: "${PROJECT_USER:-project}"
+    volumes:
+      - .:/workspace/project-template

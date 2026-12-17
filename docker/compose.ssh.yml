@@ -1,7 +1,5 @@
 services:
   project:
-    image: "${RUN_IMAGE:-project-template:dependencies}"
-    user: "${PROJECT_SSH_USER:-project}"
     environment:
       SSH_AUTH_SOCK: /run/project-ssh/agent
       GIT_SSH_COMMAND: >-

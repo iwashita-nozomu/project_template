@@ -1,25 +1,26 @@
 # Docker 環境
 
-[Dockerfile](Dockerfile) は任意で使える Ubuntu 24.04 の環境例です。ビルド時点のソースをコピーし、コンテナは非 root の `project` ユーザーで実行します。リポジトリ直下で実行してください。
+リポジトリ直下で実行します。ビルドと実行の設定は [compose.yaml](../compose.yaml) が持ち、`make` は Compose を呼ぶだけです。
 
 ```bash
 make build
-docker run --rm -it project-template:dependencies
+make run
+make run RUN_COMMAND='python3 -m unittest discover -s test/tools'
 ```
 
-コンテナ内でも対象プロジェクトが指定するコマンドを使います。Python は標準ライブラリを含みます。派生リポジトリでは必要な依存とマウントだけを自身の環境設定に追加し、C++ の依存は [担当する CMake プロジェクト](../documents/design/cpp-build-layout.md) に宣言します。
+`make build` は依存環境を構築し、`make run` は今のクローンをマウントします。ソースを編集してもイメージの再ビルドは不要です。コマンドを指定しなければシェルを開き、指定すればコンテナ内で実行します。C++ の場合は対象ディレクトリの [CMake の手順](../documents/design/cpp-build-layout.md) に従います。
 
 <a id="git-over-ssh-in-a-container"></a>
 <a id="ssh"></a>
 
 ## コンテナ内での Git over SSH
 
-ホストの Git、`gh`、SSH エージェントは設定済みとします。`make build` の後、Git over SSH が必要な場合のみ次を使います。通常のビルドとコンテナ起動には SSH は不要です。
+ホストのセットアップは済んでいる前提です。必要な実行だけ `SSH=1` を付けます。
 
 ```bash
-docker compose -f docker/compose.ssh.yml run --rm project
+make run SSH=1
 ```
 
-既存の `SSH_AUTH_SOCK` と `$HOME/.ssh/known_hosts`（変更する場合は `PROJECT_SSH_KNOWN_HOSTS`）を読み取り専用でマウントします。秘密鍵、SSH 設定、GitHub トークンは渡しません。このソケットは GitHub API や HTTPS の認証には使えません。入力の不足や認証失敗は実行時のエラーになり、事前の確認や初期化は行いません。
+既存の `SSH_AUTH_SOCK` と `$HOME/.ssh/known_hosts`（変更する場合は `PROJECT_SSH_KNOWN_HOSTS`）だけを読み取り専用で渡します。通常のビルドと実行は認証に依存しません。入力不足や認証失敗はそのままエラーになり、認証の初期化・再確認や、秘密鍵・トークンのコピーはしません。このソケットで GitHub API や HTTPS の認証はできません。信頼できないコードにも渡さないでください。
 
-SSH エージェントは署名要求を受け付けるので、信頼できないコードにはソケットを渡さないでください。Docker デーモンが両方のパスにアクセスでき、コンテナのユーザーがソケットを使える必要があります。リモートや Lima の場合はデーモン側の既存ソケットを使います。rootless Docker でソケットの所有者がコンテナの UID 0 に対応する場合は、その起動に限り `PROJECT_SSH_USER=0:0` を指定できます。
+Docker デーモンからマウント元が見え、コンテナのユーザーにアクセス権が必要です。既定は非 root の `project`。UID/GID の調整が必要な環境だけ `PROJECT_USER` を指定してください。

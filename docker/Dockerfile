@@ -22,8 +22,6 @@ RUN usermod --login project --home /home/project --move-home ubuntu \
 
 ENV HOME=/home/project
 
-# 依存を入れた後でソースをコピーし、ソース変更時も依存レイヤーを再利用する。
-COPY --chown=project . /workspace/project-template
 WORKDIR /workspace/project-template
 CMD ["/bin/bash"]
 USER project
