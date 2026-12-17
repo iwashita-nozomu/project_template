@@ -1,4 +1,0 @@
-If:
-  PathMatch: '(include|src|test/cpp/version)/.*'
-CompileFlags:
-  CompilationDatabase: workspace/build/version
