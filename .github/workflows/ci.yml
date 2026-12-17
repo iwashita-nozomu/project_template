@@ -26,3 +26,8 @@ jobs:
 
       - name: Compose 設定を確認
         run: docker compose config --quiet
+
+      - name: PRでCUDAイメージのビルドを確認
+        run: |
+          docker compose config --format json | jq -e '.services.project.gpus | length > 0'
+          env -u SSH_AUTH_SOCK make build

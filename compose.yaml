@@ -1,9 +1,10 @@
 services:
   project:
-    image: "${RUN_IMAGE:-project-template:dependencies}"
+    image: "${RUN_IMAGE:-project-template:cuda}"
     build:
       context: .
       dockerfile: docker/Dockerfile
+    gpus: all
     user: "${PROJECT_USER:-project}"
     environment:
       SSH_AUTH_SOCK: /run/project-ssh/agent
