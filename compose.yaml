@@ -1,7 +1,10 @@
 services:
   project:
     image: "${RUN_IMAGE:-project-template:dependencies}"
-    user: "${PROJECT_SSH_USER:-project}"
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    user: "${PROJECT_USER:-project}"
     environment:
       SSH_AUTH_SOCK: /run/project-ssh/agent
       GIT_SSH_COMMAND: >-
@@ -9,14 +12,16 @@ services:
         -o StrictHostKeyChecking=yes -o GlobalKnownHostsFile=/dev/null
         -o UserKnownHostsFile=/run/project-ssh/known_hosts
     volumes:
+      - .:/workspace/project-template
       - type: bind
-        source: "${SSH_AUTH_SOCK:?set SSH_AUTH_SOCK to the existing agent socket on the Docker host}"
+        # 未設定でも build は構成を読める。run は存在しないマウント元として失敗する。
+        source: "${SSH_AUTH_SOCK:-/dev/null/SSH_AUTH_SOCK}"
         target: /run/project-ssh/agent
         read_only: true
         bind:
           create_host_path: false
       - type: bind
-        source: "${PROJECT_SSH_KNOWN_HOSTS:-${HOME:?HOME is required to locate known_hosts}/.ssh/known_hosts}"
+        source: "${PROJECT_SSH_KNOWN_HOSTS:-${HOME:-/dev/null}/.ssh/known_hosts}"
         target: /run/project-ssh/known_hosts
         read_only: true
         bind:
