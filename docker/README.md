@@ -20,29 +20,24 @@ Declare C++ dependencies in the owning [CMake project](../documents/design/cpp-b
 
 ## Git over SSH in a container
 
-Host Git, `gh`, and the SSH agent are assumed ready. Run `make build`
-to prepare the image before using this optional route. For a container command
-that needs private Git access, forward the existing agent socket only for that
-run, with a host-key file whose entries you have verified:
+Host Git, `gh`, and the SSH agent are assumed ready. After `make build`,
+start the optional shell only when its work needs Git over SSH:
 
 ```bash
-test -S "$SSH_AUTH_SOCK" &&
-  PROJECT_SSH_KNOWN_HOSTS="$HOME/.ssh/known_hosts" \
-  docker compose -f docker/compose.ssh.yml run --rm project \
-  git ls-remote git@github.com:OWNER/PRIVATE-REPO.git HEAD
+docker compose -f docker/compose.ssh.yml run --rm project
 ```
 
-Use an SSH remote; the socket does not authenticate GitHub API or HTTPS commands.
-Neither the normal build nor the ordinary container shell requires SSH.
-Missing inputs or failed SSH authentication are errors; there is no credential
-provisioning or fallback inside the container. The
-optional Compose command mounts the socket and public host keys read-only; it
-does not pass SSH private keys, the SSH configuration, or the host's GitHub
-token. Only run trusted code with the socket attached: a mounted socket can
-still ask the agent to sign.
+Run the intended Git command with an SSH remote. This socket does not
+authenticate GitHub API or HTTPS commands. Compose forwards `SSH_AUTH_SOCK`
+and the existing public host-key file at `$HOME/.ssh/known_hosts` (override
+with `PROJECT_SSH_KNOWN_HOSTS` when needed). Both mounts are read-only. Missing
+inputs or failed SSH authentication are errors from the selected route; it
+does not initialize or inspect the host's authentication. The normal build
+and ordinary container shell do not require SSH.
 
-The Docker daemon must see both source paths. In a remote/VM context (including
-Lima), run from the Docker host with an existing socket accessible there. The
-image's `project` user must be able to connect to that socket. For rootless Docker
-where the daemon user owns the socket and maps to container UID 0, set
-`PROJECT_SSH_USER=0:0` for this command only; the normal image remains non-root.
+Do not attach the socket to untrusted code: it can ask the agent to sign.
+Private keys, SSH configuration, and GitHub tokens are not mounted. The
+Docker daemon must see both source paths; for a remote or Lima context,
+run from the daemon host with its existing socket. The image's `project`
+user needs access to that socket. With rootless Docker, if the socket owner
+maps to container UID 0, set `PROJECT_SSH_USER=0:0` for that invocation only.

@@ -16,7 +16,7 @@ services:
         bind:
           create_host_path: false
       - type: bind
-        source: "${PROJECT_SSH_KNOWN_HOSTS:?set PROJECT_SSH_KNOWN_HOSTS to the verified host-key file on the Docker host}"
+        source: "${PROJECT_SSH_KNOWN_HOSTS:-${HOME:?HOME is required to locate known_hosts}/.ssh/known_hosts}"
         target: /run/project-ssh/known_hosts
         read_only: true
         bind:
