@@ -1,43 +1,25 @@
-# Docker environment
+# Docker 環境
 
-[Dockerfile](Dockerfile) is an optional Ubuntu 24.04 dependency example. It
-copies the source into the image and runs as the non-root `project` user. From
-the repository root:
+[Dockerfile](Dockerfile) は任意で使える Ubuntu 24.04 の環境例です。ビルド時点のソースをコピーし、コンテナは非 root の `project` ユーザーで実行します。リポジトリ直下で実行してください。
 
 ```bash
 make build
 docker run --rm -it project-template:dependencies
 ```
 
-Run the project's normal commands in that shell, such as the
-[C++ validation commands](../test/cpp/README.md) or `python3 path/to/script.py`.
-This uses the source snapshot from image build time. Derived projects choose
-their own container configuration and mount behavior.
+コンテナ内でも [C++ の検証手順](../test/cpp/README.md) や `python3 path/to/script.py` など、通常のコマンドを使います。Python は標準ライブラリを含みます。派生リポジトリでは必要な依存とマウントだけを自身の環境設定に追加し、C++ の依存は [担当する CMake プロジェクト](../documents/design/cpp-build-layout.md) に宣言します。
 
-The example provides Python 3 and its standard library. Add dependencies in
-the derived project's own environment definition only when its code needs them.
-Declare C++ dependencies in the owning [CMake project](../documents/design/cpp-build-layout.md).
+<a id="git-over-ssh-in-a-container"></a>
+<a id="ssh"></a>
 
-## Git over SSH in a container
+## コンテナ内での Git over SSH
 
-Host Git, `gh`, and the SSH agent are assumed ready. After `make build`,
-start the optional shell only when its work needs Git over SSH:
+ホストの Git、`gh`、SSH エージェントは設定済みとします。`make build` の後、Git over SSH が必要な場合のみ次を使います。通常のビルドとコンテナ起動には SSH は不要です。
 
 ```bash
 docker compose -f docker/compose.ssh.yml run --rm project
 ```
 
-Run the intended Git command with an SSH remote. This socket does not
-authenticate GitHub API or HTTPS commands. Compose forwards `SSH_AUTH_SOCK`
-and the existing public host-key file at `$HOME/.ssh/known_hosts` (override
-with `PROJECT_SSH_KNOWN_HOSTS` when needed). Both mounts are read-only. Missing
-inputs or failed SSH authentication are errors from the selected route; it
-does not initialize or inspect the host's authentication. The normal build
-and ordinary container shell do not require SSH.
+既存の `SSH_AUTH_SOCK` と `$HOME/.ssh/known_hosts`（変更する場合は `PROJECT_SSH_KNOWN_HOSTS`）を読み取り専用でマウントします。秘密鍵、SSH 設定、GitHub トークンは渡しません。このソケットは GitHub API や HTTPS の認証には使えません。入力の不足や認証失敗は実行時のエラーになり、事前の確認や初期化は行いません。
 
-Do not attach the socket to untrusted code: it can ask the agent to sign.
-Private keys, SSH configuration, and GitHub tokens are not mounted. The
-Docker daemon must see both source paths; for a remote or Lima context,
-run from the daemon host with its existing socket. The image's `project`
-user needs access to that socket. With rootless Docker, if the socket owner
-maps to container UID 0, set `PROJECT_SSH_USER=0:0` for that invocation only.
+SSH エージェントは署名要求を受け付けるので、信頼できないコードにはソケットを渡さないでください。Docker デーモンが両方のパスにアクセスでき、コンテナのユーザーがソケットを使える必要があります。リモートや Lima の場合はデーモン側の既存ソケットを使います。rootless Docker でソケットの所有者がコンテナの UID 0 に対応する場合は、その起動に限り `PROJECT_SSH_USER=0:0` を指定できます。

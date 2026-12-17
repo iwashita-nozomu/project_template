@@ -17,7 +17,7 @@ if(NOT TARGET project::core)
   add_subdirectory("${CMAKE_CURRENT_LIST_DIR}/../../.." "${CMAKE_CURRENT_BINARY_DIR}/project-library")
 endif()
 
-# Declare dependencies used only by this validation case here.
+# この検証ケースだけが使う依存はここで宣言する。
 add_executable(project-version-test version_test.cpp)
 target_link_libraries(project-version-test PRIVATE project::core)
 add_test(NAME project-version-test COMMAND project-version-test)

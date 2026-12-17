@@ -1,4 +1,5 @@
-# Experiment reports
+# 実験報告
+
 <!--
 @dependency-start
 contract design
@@ -8,19 +9,12 @@ upstream design ../../documents/design/experiment-workflow.md report boundary
 @dependency-end
 -->
 
-Store one report per concrete run and link it to
-`experiments/<topic>/result/<run-name>/`.
+実行ごとに報告書を1本作り、`experiments/<topic>/result/<run-name>/` の結果に結び付けます。
 
-Each report records:
+- 検証した問いと比較対象
+- 実行コマンド、ブランチ、コミットの完全な SHA、設定
+- 結果の取得方法と、再現に必要な実行環境
+- 主な生成ファイルとチェックサム
+- 結果の限界と次の対応
 
-- the question and comparison target;
-- the exact command, experiment branch, full source commit, and configuration;
-- where to retrieve the results and the relevant environment identity;
-- the principal generated files and their digests;
-- limitations and the next action.
-
-Do not cite generic manifest or log names unless the topic runner actually
-creates and owns them.
-
-Publish the report on `main` as a documentation change. Its source revision
-and result location let readers trace the evidence to the experiment branch.
+実行コードが生成しないマニフェストやログを、あるかのように記載しません。報告書は文書の変更として `main` に置きます。

@@ -1,6 +1,6 @@
-# Initial workflow
+# 初期作業手順
 
-1. Start in the existing clone. Check `git status --short --branch` and preserve existing changes. Read [AGENTS.md](AGENTS.md) and the applicable project instructions.
-2. Follow the setup and execution route the task calls for. For this template, [C++ build and validation](test/cpp/README.md) and the [optional Docker environment](docker/README.md) are available. In a derived repository, use its own entrypoint instead.
-3. If the assigned task uses private Git dependencies in a container, use the [existing host agent](docker/README.md#git-over-ssh-in-a-container). Assume the host setup is ready; report errors from the intended operation without provisioning or probing credentials. Follow project-owned instructions for any data the task needs.
-4. Continue the assigned work and verify its requested outcome. Setup does not add an independent check or stopping point.
+1. 既存のクローンで `git status --short --branch` を確認し、既存の変更を保持する。[AGENTS.md](AGENTS.md) と作業に該当するリポジトリの指示を読む。
+2. 依頼内容に応じて、プロジェクトが指定する準備・実行手順を使う。このテンプレートには [C++ の検証手順](test/cpp/README.md) と [Docker 環境](docker/README.md) がある。派生リポジトリではそちらの手順に従う。
+3. ホストはセットアップ済みとする。コンテナ内で非公開 Git リポジトリに SSH 接続するときだけ、[既存の SSH エージェントを転送する](docker/README.md#ssh)。認証を作り直したり事前検査したりせず、必要な操作でエラーが出たらその内容を伝える。データはプロジェクト指定の取得手順に従う。
+4. 準備で止めず、依頼された作業と成果の確認まで進める。準備だけの独立したチェックは追加しない。

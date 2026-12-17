@@ -1,12 +1,8 @@
-# C++ validation projects
+# C++ の検証手順
 
-Each case under `test/cpp/<case>/` owns its executable and `CMakeLists.txt`.
-Configure each case independently. The root library never includes validation
-projects; each case consumes the library in one direction.
+`test/cpp/<case>/` ごとに独立した CMake プロジェクトとして構成します。ルートのライブラリは検証ケースを取り込みません。
 
-The [version case](version/CMakeLists.txt) is a standalone project. It
-adds the root library with `add_subdirectory()` only if `project::core` is not
-already available, then links that target. From the repository root:
+[バージョンの検証ケース](version/CMakeLists.txt) は、`project::core` が未定義の場合だけ `add_subdirectory()` でルートを追加し、そのターゲットをリンクします。リポジトリ直下で実行します。
 
 ```bash
 cmake -S test/cpp/version -B workspace/build/version -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
@@ -14,8 +10,4 @@ cmake --build workspace/build/version --parallel
 ctest --test-dir workspace/build/version --output-on-failure
 ```
 
-The repository's [clangd configuration](../../.clangd) reads the compilation
-database generated in `workspace/build/version`.
-
-See the [C++ build layout](../../documents/design/cpp-build-layout.md) for
-dependency and consumer configuration.
+[clangd の設定](../../.clangd) は `workspace/build/version` のコンパイルデータベースを読みます。依存の宣言とライブラリの利用方法は [C++ のビルド構成](../../documents/design/cpp-build-layout.md) を参照してください。
