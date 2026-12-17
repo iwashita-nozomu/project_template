@@ -5,10 +5,11 @@
 ```bash
 make build
 make run
-make run RUN_COMMAND='python3 -m unittest discover -s test/tools'
+make run FILE=path/to/script.py
+make run FILE=experiments/example
 ```
 
-`make build` は依存環境を構築し、`make run` は今のクローンをマウントします。ソースを編集してもイメージの再ビルドは不要です。コマンドを指定しなければシェルを開き、指定すればコンテナ内で実行します。C++ の場合は対象ディレクトリの [CMake の手順](../documents/design/cpp-build-layout.md) に従います。
+`make build` は依存環境を構築し、`make run` は今のクローンをマウントします。ソースを編集してもイメージの再ビルドは不要です。`FILE` を省略するとシェルを開きます。`.py` はコンテナ内の Python で実行します。ディレクトリを指定すると、そのディレクトリを CMake で構成して `run` ターゲットを実行します。構成先は `workspace/build/` 配下です。指定したパスだけを使い、ファイルの自動探索はしません。
 
 <a id="git-over-ssh-in-a-container"></a>
 <a id="ssh"></a>
