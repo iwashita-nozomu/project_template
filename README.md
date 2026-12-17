@@ -35,7 +35,9 @@ make build
 ```
 
 Use the project's normal CMake/CTest or Python commands directly on the host
-or in the [optional Docker shell](docker/README.md).
+or in the [optional Docker shell](docker/README.md). For Git over SSH inside a
+container, [forward the existing host agent](docker/README.md#git-over-ssh-in-a-container)
+only when needed.
 
 ## Repository layout
 
