@@ -26,3 +26,9 @@ jobs:
 
       - name: Check template tooling
         run: python3 -m unittest discover -s test/tools
+
+      - name: Verify Make and Compose during this PR
+        run: |
+          env -u SSH_AUTH_SOCK make build
+          env -u SSH_AUTH_SOCK make run RUN_COMMAND='test -z "${SSH_AUTH_SOCK:-}" && test -f Makefile && python3 -m unittest discover -s test/tools'
+          SSH_AUTH_SOCK=/tmp/unused-ssh-agent docker compose -f compose.yaml -f docker/compose.ssh.yml config --quiet
