@@ -26,28 +26,3 @@ jobs:
 
       - name: Check template tooling
         run: python3 -m unittest discover -s test/tools
-
-      - name: Verify the Make entrypoints during this PR
-        run: |
-          env -u SSH_AUTH_SOCK make build
-          if env -u SSH_AUTH_SOCK make run FILE=test/tools/test_agent_canon_composition.py; then exit 1; fi
-          eval "$(ssh-agent -a "$RUNNER_TEMP/template-agent" -s)"
-          trap 'ssh-agent -k >/dev/null' EXIT
-          touch "$RUNNER_TEMP/template-known-hosts"
-          export PROJECT_SSH_KNOWN_HOSTS="$RUNNER_TEMP/template-known-hosts"
-          export PROJECT_USER="$(id -u):$(id -g)"
-          mkdir -p workspace/example
-          cat > workspace/example/example.py <<'EOF'
-          import os
-          import stat
-          assert stat.S_ISSOCK(os.stat(os.environ["SSH_AUTH_SOCK"]).st_mode)
-          print("Python route reached")
-          EOF
-          cat > workspace/example/CMakeLists.txt <<'EOF'
-          cmake_minimum_required(VERSION 3.22)
-          project(entrypoint_check LANGUAGES NONE)
-          add_custom_target(run COMMAND ${CMAKE_COMMAND} -E touch "${CMAKE_CURRENT_BINARY_DIR}/run-completed")
-          EOF
-          make run FILE=workspace/example/example.py
-          make run FILE=workspace/example
-          test -f workspace/build/workspace/example/run-completed
