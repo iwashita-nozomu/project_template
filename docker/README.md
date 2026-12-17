@@ -15,12 +15,6 @@ make run RUN_COMMAND='python3 -m unittest discover -s test/tools'
 
 ## コンテナ内での Git over SSH
 
-ホストのセットアップは済んでいる前提です。必要な実行だけ `SSH=1` を付けます。
-
-```bash
-make run SSH=1
-```
-
-既存の `SSH_AUTH_SOCK` と `$HOME/.ssh/known_hosts`（変更する場合は `PROJECT_SSH_KNOWN_HOSTS`）だけを読み取り専用で渡します。通常のビルドと実行は認証に依存しません。入力不足や認証失敗はそのままエラーになり、認証の初期化・再確認や、秘密鍵・トークンのコピーはしません。このソケットで GitHub API や HTTPS の認証はできません。信頼できないコードにも渡さないでください。
+ホストのセットアップは済んでいる前提です。`make run` は既存の `SSH_AUTH_SOCK` と `$HOME/.ssh/known_hosts`（変更する場合は `PROJECT_SSH_KNOWN_HOSTS`）だけを読み取り専用で渡します。`make build` では渡しません。入力不足や認証失敗はそのままエラーになり、認証の初期化・再確認や、秘密鍵・トークンのコピーはしません。このソケットで GitHub API や HTTPS の認証はできません。信頼できないコードにも渡さないでください。
 
 Docker デーモンからマウント元が見え、コンテナのユーザーにアクセス権が必要です。既定は非 root の `project`。UID/GID の調整が必要な環境だけ `PROJECT_USER` を指定してください。

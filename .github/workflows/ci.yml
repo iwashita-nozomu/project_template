@@ -27,8 +27,11 @@ jobs:
       - name: Check template tooling
         run: python3 -m unittest discover -s test/tools
 
-      - name: Verify Make and Compose during this PR
+      - name: Verify the Make entrypoints during this PR
         run: |
           env -u SSH_AUTH_SOCK make build
-          env -u SSH_AUTH_SOCK make run RUN_COMMAND='test -z "${SSH_AUTH_SOCK:-}" && test -f Makefile && python3 -m unittest discover -s test/tools'
-          SSH_AUTH_SOCK=/tmp/unused-ssh-agent docker compose -f compose.yaml -f docker/compose.ssh.yml config --quiet
+          eval "$(ssh-agent -a "$RUNNER_TEMP/template-agent" -s)"
+          trap 'ssh-agent -k >/dev/null' EXIT
+          touch "$RUNNER_TEMP/template-known-hosts"
+          export PROJECT_SSH_KNOWN_HOSTS="$RUNNER_TEMP/template-known-hosts"
+          make run RUN_COMMAND='test -S "$SSH_AUTH_SOCK" && test -f Makefile && python3 -m unittest discover -s test/tools'
