@@ -10,12 +10,12 @@ docker run --rm -it project-template:dependencies
 ```
 
 Run the project's normal commands in that shell, such as the
-[C++ validation commands](../test/cpp/README.md) or `python path/to/script.py`.
+[C++ validation commands](../test/cpp/README.md) or `python3 path/to/script.py`.
 This uses the source snapshot from image build time. Derived projects choose
 their own container configuration and mount behavior.
 
-The image uses the standard library by default. To add Python dependencies,
-list packages and distribution hashes in [requirements.txt](../requirements.txt).
+The example provides Python 3 and its standard library. Add dependencies in
+the derived project's own environment definition only when its code needs them.
 Declare C++ dependencies in the owning [CMake project](../documents/design/cpp-build-layout.md).
 
 ## Git over SSH in a container
