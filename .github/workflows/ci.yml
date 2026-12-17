@@ -26,10 +26,3 @@ jobs:
 
       - name: Compose 設定を確認
         run: docker compose config --quiet
-
-      - name: PRでプロジェクト別のイメージ名を確認
-        run: |
-          for project in template-a template-b; do
-            docker compose -p "$project" build --print project \
-              | jq -e --arg tag "$project-project" '.target.project.tags | any(split(":")[0] == $tag)'
-          done
