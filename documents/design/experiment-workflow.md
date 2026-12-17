@@ -1,13 +1,5 @@
 # 実験の作業手順
 
-<!--
-@dependency-start
-contract design
-responsibility Defines experiment branch ownership, placement, and report boundaries.
-downstream design ../../experiments/README.md experiment placement guide
-@dependency-end
--->
-
 実験のソース・設定・結果・報告は、親リポジトリの `experiments/` 配下に置きます。外部の分析ツールを実験ランナーの依存にしません。
 
 ## ブランチと成果物
@@ -24,4 +16,4 @@ experiments/<topic>/
 
 各実験の README には、実行コマンド、ソースの版、設定、実行環境、出力先と後片づけの手順を書きます。C++ の実験は実験ディレクトリ自身の `CMakeLists.txt` で構成します。共通ライブラリの利用と依存の宣言は [C++ のビルド構成](cpp-build-layout.md) を参照してください。
 
-実行時の出力は `result/<run-name>/` に置き、読者向けの報告は [報告書の書き方](../../experiments/report/README.md) に沿って `experiments/report/<run-name>.md` にまとめます。
+実行時の出力は `result/<run-name>/` に置きます。報告は実行ごとに `experiments/report/<run-name>.md` にまとめ、文書の変更として `main` に置きます。検証した問いと比較対象、実行コマンド、ブランチと完全なコミット SHA、設定と環境、結果の取得方法、主な生成物のチェックサム、結果の限界と次の対応を記録します。生成していないログやマニフェストは記載しません。

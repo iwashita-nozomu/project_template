@@ -5,17 +5,16 @@ Python・C++ の開発や実験に使う出発点です。既存のクローン�
 ## 基本コマンド
 
 - コンテナの作成と利用：[Docker 環境](docker/README.md)
-- GitHub の [CI](.github/workflows/ci.yml) はAgentCanon 指示の構成を確認します。
+- GitHub の [CI](.github/workflows/ci.yml) は Compose 設定を確認します。
 
 ## ディレクトリ構成
 
 | 場所 | 内容 |
 | --- | --- |
 | `AGENTS.md` | エージェント向けのリポジトリ指示 |
-| `experiments/` | 実験 |
+| `experiments/` | 実験を始めるときに作る |
 | `documents/` | 設計・保守文書 |
 | `docker/` | コンテナ設定例 |
-| `test/` | テンプレートのチェック |
 | `workspace/` | Git の管理対象外の作業領域 |
 
 C++ の実装・実験・検証を追加する場合は [C++ のビルド構成](documents/design/cpp-build-layout.md) を参照してください。設計・保守文書は [文書一覧](documents/README.md) にあります。
