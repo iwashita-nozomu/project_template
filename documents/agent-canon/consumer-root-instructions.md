@@ -1,13 +1,8 @@
-# Project template instructions
+# テンプレート固有の指示
 
-This repository owns the generated project's source, Docker dependency example,
-documentation, and local policy.
+このリポジトリは、派生プロジェクトの出発点となるソース、Docker の設定例、文書、固有の運用ルールを管理する。
 
-- Make repository changes only beneath this repository root. Generated build,
-  test, and report artifacts must use tracked project-owned paths or the
-  ignored `workspace/` area.
-- The Dockerfile is an example input. Each derived project chooses its
-  bootstrap and validation commands.
+- 変更はこのリポジトリ内に限る。生成物にはプロジェクトが管理する既定の出力先か、Git の管理対象外の `workspace/` を使う。
+- Dockerfile は環境設定の例であり、派生プロジェクトが自身のセットアップ・検証コマンドを決める。
 
-Before delivery, inspect the exact diff and preserve the project source and
-dependency-template boundaries.
+変更を渡す前に差分を確認し、プロジェクトのソースと依存環境の設定例の責務を混同しない。

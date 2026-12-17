@@ -1,55 +1,27 @@
-# Project Template
+# プロジェクトテンプレート
 
-A starting point for Python, C++, documents, experiments, and containerized
-project development. It owns product code, a Docker dependency example,
-documents, and local project policy.
+Python・C++ の開発や実験に使う出発点です。既存のクローンでは [初期作業手順](InitialWorkflow.md) から始めてください。
 
-## Start a project
+## 基本コマンド
 
-Follow [the initial workflow](InitialWorkflow.md) in the existing clone.
+- C++ のビルドとテスト：[検証手順](test/cpp/README.md)
+- コンテナの作成と利用：[Docker 環境](docker/README.md)
+- GitHub の [CI](.github/workflows/ci.yml) はライブラリと独立した C++ 検証ケースをビルドし、テストと AgentCanon 指示の構成チェックを実行します。
 
-The checked-in [GitHub CI example](.github/workflows/ci.yml) builds the library,
-runs the standalone C++ validation case, and checks the composed project
-instructions.
-It uses CMake, CTest, and the Python standard library.
+## ディレクトリ構成
 
-## Docker dependency example
+| 場所 | 内容 |
+| --- | --- |
+| `AGENTS.md` | エージェント向けのリポジトリ指示 |
+| `CMakeLists.txt`、`include/`、`src/` | C++ ライブラリの設定、公開ヘッダー、実装 |
+| `experiments/` | 実験 |
+| `documents/` | 設計・保守文書 |
+| `docker/` | コンテナ設定例 |
+| `test/` | C++ の検証ケースとテンプレートのチェック |
+| `workspace/` | Git の管理対象外の作業領域 |
 
-```bash
-make build
-```
+ライブラリ・実験・検証ケースの依存関係は [C++ のビルド構成](documents/design/cpp-build-layout.md) を参照してください。設計・保守文書は [文書一覧](documents/README.md) にあります。
 
-Use the project's normal CMake/CTest or Python commands directly on the host
-or in the [optional Docker shell](docker/README.md). For Git over SSH inside a
-container, [forward the existing host agent](docker/README.md#git-over-ssh-in-a-container)
-only when needed.
+## ライセンス
 
-## Repository layout
-
-```text
-.
-├── AGENTS.md                     # project instructions
-├── CMakeLists.txt                # product C++ build entrypoint
-├── include/                      # public C++ headers
-├── src/                          # production C++ sources
-├── experiments/                  # project experiments
-├── documents/                    # design and maintainer documentation
-├── docker/                       # container definition and usage example
-├── test/                         # C++ validation and template checks
-└── workspace/                    # ignored project scratch space
-```
-
-The root CMake project builds only the library and its C++ dependencies; it
-never reads test or experiment projects. Individual
-C++ experiments and validation cases own their executables and additional
-dependencies, consuming the library through `FetchContent` or `add_subdirectory()`.
-See the [C++ build layout](documents/design/cpp-build-layout.md) and the runnable
-[version validation case](test/cpp/README.md).
-
-See the [document index](documents/README.md) and
-[Docker guide](docker/README.md) for maintainer and environment information.
-
-## License
-
-The template uses the [Apache License 2.0](LICENSE). External dependencies
-retain their own licenses.
+テンプレートは [Apache License 2.0](LICENSE) に従います。外部依存にはそれぞれのライセンスが適用されます。

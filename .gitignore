@@ -1,16 +1,16 @@
-# Cross-tree Python and notebook artifacts
+# Python と Notebook の生成物
 __pycache__/
 *.py[cod]
 *.egg-info/
 .ipynb_checkpoints/
 
-# Root Python tooling and environments
+# ルートの Python ツールと仮想環境
 /.pytest_cache/
 /.ruff_cache/
 /.venv/
 /venv/
 
-# Generated project outputs
+# プロジェクトの生成物
 /build/
 /dist/
 /.state/
@@ -19,9 +19,9 @@ __pycache__/
 /test/logs/
 /experiments/**/result/
 
-# Host and editor metadata
+# OS・エディターの設定情報
 .DS_Store
 
-# Local worktrees and scratch checkouts
+# ローカルの作業ツリーと作業用領域
 /.worktrees/
 /workspace/

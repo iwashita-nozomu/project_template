@@ -1,16 +1,14 @@
-# Repository documents
+# 文書一覧
 
-`documents/` contains the template's design and maintainer guidance.
-Record external sources beside the design or report that uses them, with a
-link or DOI and the claim they support.
+使った外部資料は、参照した設計書や報告書にリンクまたは DOI と、その資料が裏づける内容を記録します。
 
-## Agent instructions
+- [Docker 環境](../docker/README.md)
+- [C++ のビルド構成](design/cpp-build-layout.md)
+- [実験の作業手順](design/experiment-workflow.md)
 
-[AGENTS.md](../AGENTS.md) is a self-contained tracked file combining the
-AgentCanon common instructions and the
-[project-specific fragment](agent-canon/consumer-root-instructions.md).
-Maintainers regenerate it from the template root with the AgentCanon CLI
-and a current source checkout.
+## エージェント向け指示の更新
+
+[AGENTS.md](../AGENTS.md) は AgentCanon の共通指示と [テンプレート固有の指示](agent-canon/consumer-root-instructions.md) を合成したファイルです。更新時は AgentCanon のソースを用意し、テンプレートのルートで次を実行します。
 
 ```bash
 agent-canon compose-consumer-entrypoint \
@@ -19,9 +17,3 @@ agent-canon compose-consumer-entrypoint \
   --specific documents/agent-canon/consumer-root-instructions.md \
   --output ./AGENTS.md
 ```
-
-## Design documents
-
-- [Docker environment](../docker/README.md)
-- [C++ build layout](design/cpp-build-layout.md)
-- [Experiment workflow](design/experiment-workflow.md)

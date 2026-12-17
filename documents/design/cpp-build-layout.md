@@ -1,4 +1,4 @@
-# C++ build layout
+# C++ のビルド構成
 
 <!--
 @dependency-start
@@ -11,41 +11,25 @@ downstream implementation ../../test/cpp/version/CMakeLists.txt standalone valid
 @dependency-end
 -->
 
-CMake projects are organized by purpose. The repository root builds the library
-and declares its dependencies. Each C++ experiment or validation case has its
-own `CMakeLists.txt` and consumes the library target. The root builds only the
-library and its dependencies; it never reads test or experiment CMake projects,
-including when configured as the top-level project.
+ルートの CMake プロジェクトはライブラリとその依存関係だけを構成します。ルートを単独で構成した場合も、実験や検証のプロジェクトは読み込みません。
 
-| Location | Responsibility |
+| 場所 | 役割 |
 | --- | --- |
-| `CMakeLists.txt` | Library targets, their dependencies, and install rules |
-| `experiments/<topic>/CMakeLists.txt` | Experiment executable and experiment-only dependencies |
-| `test/cpp/<case>/CMakeLists.txt` | Standalone validation executable and case-only dependencies |
+| `CMakeLists.txt` | ライブラリのターゲット、依存関係、インストール規則 |
+| `experiments/<topic>/CMakeLists.txt` | 実験用の実行ファイルと固有の依存関係 |
+| `test/cpp/<case>/CMakeLists.txt` | 検証用の実行ファイルと固有の依存関係 |
 
-## Dependency and consumer policy
+## 依存関係とライブラリの利用
 
-Declare library dependencies in the root CMake project with
-`FetchContent_Declare()` and `FetchContent_MakeAvailable()`. Pin Git sources to
-full commit SHAs and link dependency targets to `project-core` with the
-appropriate `PUBLIC` or `PRIVATE` scope.
+ライブラリの依存はルートで `FetchContent_Declare()` と `FetchContent_MakeAvailable()` を使って宣言します。Git の依存先は完全なコミット SHA で固定し、依存ターゲットは公開範囲に応じて `PUBLIC` または `PRIVATE` で `project-core` にリンクします。
 
-Consumers add the library with `FetchContent_MakeAvailable()` or
-`add_subdirectory()` and link `project::core`. Use a separate binary directory
-when adding a source directory outside the consumer. Do not `include()` the
-root `CMakeLists.txt`: it is a project entrypoint, not an include module.
-Experiments and validation cases declare only their own extra dependencies;
-they do not repeat the library's dependency declarations.
+利用側は `FetchContent_MakeAvailable()` または `add_subdirectory()` でライブラリを追加し、`project::core` にリンクします。利用側のソースツリー外から `add_subdirectory()` で取り込む場合は、ビルド先を別途指定します。ルートの `CMakeLists.txt` を `include()` で読み込まないでください。実験・検証ケースは独自の依存だけを宣言します。
 
-The library requires C++20 through its target usage requirements. When embedded,
-it does not change the consumer's global language standard, output directories,
-or compilation database settings. Its install rules remain available to
-consumers. Root-only convenience settings are guarded by `PROJECT_IS_TOP_LEVEL`.
-CTest setup belongs to validation projects, not the root library.
+C++20 の要件はターゲットを通じて利用側に伝わります。組み込み時に利用側の言語標準の既定値、出力先、コンパイルデータベース設定を上書きしません。単独で構成した場合の設定は `PROJECT_IS_TOP_LEVEL` で分けています。インストール規則は組み込み時にも利用でき、CTest の設定は検証側が持ちます。
 
-## Build and validate
+## ビルドと検証
 
-From the repository root, build and install the library:
+リポジトリ直下からライブラリをビルド・インストールします。
 
 ```bash
 cmake -S . -B workspace/build/project
@@ -53,10 +37,4 @@ cmake --build workspace/build/project --parallel
 cmake --install workspace/build/project --prefix "$PWD/workspace/install"
 ```
 
-Build the version validation project using the commands in the
-[C++ validation guide](../../test/cpp/README.md).
-
-Public headers remain in `include/`, library sources in `src/`, concrete
-experiments in `experiments/`, and validation cases in `test/cpp/`. Generated
-build and install output belongs in ignored paths such as `workspace/`.
-See the [experiment workflow](experiment-workflow.md) for topic ownership.
+検証には [C++ の検証手順](../../test/cpp/README.md) を使います。公開ヘッダーは `include/`、実装は `src/` に置き、生成物は Git の管理対象外の `workspace/` などに置きます。実験の構成は [実験の作業手順](experiment-workflow.md) を参照してください。

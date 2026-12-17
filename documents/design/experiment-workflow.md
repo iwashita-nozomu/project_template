@@ -1,4 +1,5 @@
-# Experiment workflow
+# 実験の作業手順
+
 <!--
 @dependency-start
 contract design
@@ -7,41 +8,20 @@ downstream design ../../experiments/README.md experiment placement guide
 @dependency-end
 -->
 
-The parent repository owns topic source, run configuration, result artifacts,
-and reports below one root `experiments/` tree.
+実験のソース・設定・結果・報告は、親リポジトリの `experiments/` 配下に置きます。外部の分析ツールを実験ランナーの依存にしません。
 
-## Branch ownership
+## ブランチと成果物
 
-The experiment branch holds its topic's source, configuration, and README.
-`main` carries shared experiment infrastructure and published summaries and
-reports. Promote reusable product changes and their relevant tests through a
-separate change based on `main`. Keep the experiment history available while
-those changes are integrated. Before retiring an experiment branch, preserve
-its manuscript and the references needed to find the source revision and
-results.
-
-## Topic layout and execution
+実験ブランチにその実験のソース、設定、README を置きます。`main` には共通の実験基盤と公開する要約・報告を置きます。再利用できるプロダクト側の変更とテストは、`main` を起点とする別の変更として取り込みます。統合中は実験ブランチの履歴を残し、実験ブランチを整理する前に原稿と、実行したソース・結果を参照できる情報を保存します。
 
 ```text
 experiments/<topic>/
 ├── README.md
-├── CMakeLists.txt  # for a C++ experiment
-├── <entrypoint and configuration owned by the topic>
+├── CMakeLists.txt  # C++ 実験の場合
+├── <実行コードと設定>
 └── result/<run-name>/
 ```
 
-Each concrete topic documents its exact command, source revision,
-configuration, relevant environment identity, output paths, and cleanup. A
-C++ topic owns its source and `experiments/<topic>/CMakeLists.txt`. That build
-configuration may define an independent CMake project or be included through
-`add_subdirectory()`; it can also consume product libraries or executables.
-Independent projects document their own configure entrypoint and ignored build
-directory. Generated run output belongs under `result/<run-name>/`. Durable
-reader-facing reports belong in `experiments/report/<run-name>.md`. See
-[experiment reports](../../experiments/report/README.md).
+各実験の README には、実行コマンド、ソースの版、設定、実行環境、出力先と後片づけの手順を書きます。C++ の実験は独自の `CMakeLists.txt` を持ち、独立したプロジェクトとしても `add_subdirectory()` から取り込む形でも構成できます。独立した場合は構成コマンドと Git 管理外のビルド先を明記します。ライブラリの利用と依存の宣言は [C++ のビルド構成](cpp-build-layout.md) を参照してください。
 
-External analysis tools are not experiment-runner dependencies. Project
-execution and results remain parent-owned.
-
-See the [C++ build layout](cpp-build-layout.md) for how experiments consume the
-library and declare additional dependencies.
+実行時の出力は `result/<run-name>/` に置き、読者向けの報告は [報告書の書き方](../../experiments/report/README.md) に沿って `experiments/report/<run-name>.md` にまとめます。

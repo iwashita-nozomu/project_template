@@ -1,4 +1,5 @@
-# Experiments
+# 実験
+
 <!--
 @dependency-start
 contract design
@@ -8,7 +9,4 @@ downstream design report/README.md run report guidance
 @dependency-end
 -->
 
-This tree holds project-owned experiment topics and results. The
-[experiment workflow](../documents/design/experiment-workflow.md) defines topic
-placement, execution, and result ownership. See [experiment reports](report/README.md)
-for reader-facing reports.
+実験の配置・実行・結果の扱いは [実験の作業手順](../documents/design/experiment-workflow.md)、報告は [実験報告](report/README.md) を参照してください。
