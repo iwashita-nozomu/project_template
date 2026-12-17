@@ -6,22 +6,7 @@ documents, and local project policy.
 
 ## Start a project
 
-```bash
-git clone https://github.com/iwashita-nozomu/project_template.git my-project
-cd my-project
-git status --short
-```
-
-The clone is ready to edit. Derived projects choose their own identity, build,
-execution, and validation workflow.
-
-To publish a derived project, create its destination repository, point
-`origin` to it, and push the committed tree:
-
-```bash
-git remote set-url origin <destination-url>
-git push -u origin main
-```
+Follow [the initial workflow](InitialWorkflow.md) in the existing clone.
 
 The checked-in [GitHub CI example](.github/workflows/ci.yml) builds the library,
 runs the standalone C++ validation case, and checks the composed project
@@ -49,7 +34,6 @@ only when needed.
 ├── src/                          # production C++ sources
 ├── experiments/                  # project experiments
 ├── documents/                    # design and maintainer documentation
-├── requirements.txt              # Python dependencies for the image
 ├── docker/                       # container definition and usage example
 ├── test/                         # C++ validation and template checks
 └── workspace/                    # ignored project scratch space

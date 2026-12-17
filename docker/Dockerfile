@@ -2,8 +2,7 @@ FROM ubuntu:24.04@sha256:33ceb71981b602c1a7443a53469e4dba065f7503eab3078a2d7a57a
 
 ENV DEBIAN_FRONTEND=noninteractive \
     PYTHONUNBUFFERED=1 \
-    PYTHONDONTWRITEBYTECODE=1 \
-    PATH=/opt/project-venv/bin:${PATH}
+    PYTHONDONTWRITEBYTECODE=1
 
 RUN apt-get update \
  && apt-get install -y --no-install-recommends \
@@ -16,14 +15,7 @@ RUN apt-get update \
     ninja-build \
     openssh-client \
     python3 \
-    python3-venv \
- && python3 -m venv /opt/project-venv \
  && rm -rf /var/lib/apt/lists/*
-
-COPY requirements.txt /tmp/project-requirements.txt
-RUN python -m pip install --no-cache-dir --require-hashes \
-      --requirement /tmp/project-requirements.txt \
- && rm -f /tmp/project-requirements.txt
 
 RUN usermod --login project --home /home/project --move-home ubuntu \
  && install -d -m 0755 -o project -g ubuntu /workspace/project-template
