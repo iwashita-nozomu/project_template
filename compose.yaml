@@ -1,6 +1,5 @@
 services:
   project:
-    image: "${RUN_IMAGE:-project-template:cuda}"
     build:
       context: .
       dockerfile: docker/Dockerfile
