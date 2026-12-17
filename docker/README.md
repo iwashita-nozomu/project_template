@@ -1,67 +1,19 @@
 # Docker environment
 
-[Dockerfile](Dockerfile) provides an Ubuntu 24.04 dependency environment.
-It demonstrates OS packages, an image-local Python virtual environment, a
-[Python dependency lock](../requirements.txt),
-and a non-root runtime user.
+[Dockerfile](Dockerfile) is an optional Ubuntu 24.04 dependency example. It
+copies the source into the image and runs as the non-root `project` user. From
+the repository root:
 
 ```bash
 make build
+docker run --rm -it project-template:dependencies
 ```
 
-The image contains the reviewed project source and runs as the non-root
-`project` user. Derived projects may replace the dependency lock, add build
-tools, and choose their own entrypoint and validation commands.
+Run the project's normal commands in that shell, such as the
+[C++ validation commands](../test/cpp/README.md) or `python path/to/script.py`.
+This uses the source snapshot from image build time. Derived projects choose
+their own container configuration and mount behavior.
 
-The template uses the Python standard library. Add a derived project's Python
-packages and distribution hashes to [requirements.txt](../requirements.txt);
-`make build` installs that lock. The [C++ build layout](../documents/design/cpp-build-layout.md)
-describes dependencies declared in CMake.
-
-## Run a source file
-
-The root [Makefile](../Makefile) provides `make build` to prepare the image and
-`make run FILE=<path-or-unique-filename>` to execute a file.
-The host needs GNU Make, Docker with a working local daemon, and standard Unix
-shell utilities. The compiler, CMake, Ninja, and Python run inside Docker.
-
-The runner uses the local image from `make build` and starts a temporary
-container. It mounts the current repository at its host path so edits, ignored
-source files, and CMake compilation paths are available in both environments.
-Use the same `RUN_IMAGE=<tag>` for both commands when overriding
-the default `project-template:dependencies`.
-The process runs with the repository root as its working directory; relative
-output paths persist in the host checkout. Place generated output in `workspace/`
-or another project-owned ignored result directory.
-
-- A path selects an existing `.py`, `.cpp`, `.cc`, or `.cxx` file inside the repository.
-- A bare filename must be unique. Discovery excludes `.git`, virtual environments,
-  `workspace`, `build`, `dist`, `.state`, `vendor`, and Python cache directories.
-  Use an explicit path for a source under an excluded directory.
-- Python runs directly using the image's virtual environment.
-- C++ uses the nearest enclosing `CMakeLists.txt`, which must be a standalone
-  configure entrypoint. The runner queries CMake's File API to find the executable
-  target containing that source, builds that target and its dependencies, then
-  runs the reported artifact. Target and source names need not match.
-- Multiple matching files or executable targets are errors with matching names.
-  Library-only sources cannot be run. The root library never reads experiment
-  or validation projects; the selected consumer owns its configuration.
-
-Pass arguments with `ARGS='"two words" --flag'`. The runner splits this text into
-arguments without evaluating it as a shell command. Quote a `FILE` path that
-contains spaces. Program failures fail the Docker command and Make recipe.
-
-C++ build directories live under `workspace/file-build/<project-path>/` (the root
-project uses `_root`). Rootless Docker runs with container UID 0, which maps to
-the invoking host user; rootful Docker uses the host UID/GID. No privileged mode
-is used. This keeps bind-mounted build and result files owned by the host user.
-
-## C++ editor support
-
-CMake writes `compile_commands.json` in each file-runner build directory.
-`make run FILE=test/cpp/version/version_test.cpp` generates the database for
-the sample and its library. The repository's [.clangd](../.clangd) selects that
-database for the corresponding source and headers. Editors that need headers
-installed in the image can launch the image's `clangd` with the same checkout
-mount. Other CMake projects can select their own database using
-[clangd's project configuration](https://clangd.llvm.org/config#compilationdatabase).
+The image uses the standard library by default. To add Python dependencies,
+list packages and distribution hashes in [requirements.txt](../requirements.txt).
+Declare C++ dependencies in the owning [CMake project](../documents/design/cpp-build-layout.md).
