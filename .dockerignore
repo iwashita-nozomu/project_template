@@ -13,3 +13,6 @@ dist
 experiments/**/result
 __pycache__
 *.egg-info
+
+data/*
+!data/README.md

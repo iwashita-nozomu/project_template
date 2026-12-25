@@ -24,3 +24,7 @@ __pycache__/
 # ローカルの作業ツリーと作業用領域
 /.worktrees/
 /workspace/
+
+# 外部データ（配置手順だけを管理）
+/data/*
+!/data/README.md

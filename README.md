@@ -15,6 +15,7 @@ Python・C++ の開発や実験に使う出発点です。
 | `src/` | 実装 |
 | `test/` | 検証コード |
 | `experiments/` | 実験 |
+| `data/` | [外部データへの固定リンクと配置手順](data/README.md) |
 | `documents/` | 設計・保守文書 |
 | `docker/` | コンテナ設定例 |
 | `workspace/` | Git の管理対象外の作業領域 |
