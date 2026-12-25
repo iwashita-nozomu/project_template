@@ -13,6 +13,8 @@ make run FILE=experiments/example
 
 `make build` は依存環境を構築し、`make run` は同じイメージで今のクローンをマウントします。イメージ名は Compose の既定（`<プロジェクト名>-project`）に従います。通常はクローンのフォルダ名がプロジェクト名です。同名のクローンを分けるときだけ `COMPOSE_PROJECT_NAME` を指定します。ソースを編集してもイメージの再ビルドは不要です。`FILE` を省略するとシェルを開きます。`.py` はコンテナ内の Python で実行します。ディレクトリを指定すると、そのディレクトリを CMake で構成して `run` ターゲットを実行します。構成先は `workspace/build/` 配下です。指定したパスだけを使い、ファイルの自動探索はしません。
 
+外部データが必要な場合は [データ配置手順](../data/README.md) に従って、プロジェクト固有の Compose 設定で読み取り専用のマウントを追加します。
+
 <a id="git-over-ssh-in-a-container"></a>
 <a id="ssh"></a>
 
