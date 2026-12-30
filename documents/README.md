@@ -4,4 +4,4 @@
 
 - [Docker 環境](../docker/README.md)
 - [C++ のビルド構成](design/cpp-build-layout.md)
-- [実験の作業手順](design/experiment-workflow.md)
+- [実験の作業手順](../experiments/README.md)
