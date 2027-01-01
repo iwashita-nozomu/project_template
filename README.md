@@ -12,7 +12,6 @@ Python・C++ の開発や実験に使う出発点です。派生レポではタ�
 ## 基本コマンド
 
 - コンテナの作成と利用：[Docker 環境](docker/README.md)
-- GitHub の [CI](.github/workflows/ci.yml) は Compose 設定を確認します。
 
 ## ファイルとディレクトリの役割
 
